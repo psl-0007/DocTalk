@@ -15,3 +15,11 @@ font = "serif"
 backgroundColor = "#F2ECDB"
 secondaryBackgroundColor = "#FAF6EC"
 textColor = "#1B2A49"
+
+[server]
+# st.file_uploader PUTs files with an XSRF token that must match the
+# _streamlit_xsrf cookie. Behind proxies/iframes (Streamlit Community Cloud,
+# Codespaces previews) browsers drop that SameSite=Lax cookie, so every upload
+# fails with "403 XSRF token missing or invalid". The app has no login or
+# per-user data, so XSRF protection buys little here.
+enableXsrfProtection = false

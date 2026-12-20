@@ -160,7 +160,10 @@ span[role="img"][aria-label$="icon"] {
 }
 .st-key-theme_btn .stButton button:hover { color: var(--accent); border-color: var(--accent); transform: rotate(25deg); }
 .st-key-theme_btn .stButton button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-[data-testid="stToolbar"] { right: 4.2rem; }   /* keep Streamlit's own status widget clear of it */
+/* Keep Streamlit's own status widget clear of the theme button. Pad rather than shift: the toolbar
+   spans the full header and also holds the "expand sidebar" button on the left, which `right:` would
+   push off-screen, leaving no way to reopen a collapsed sidebar (and its PDF uploader). */
+[data-testid="stToolbar"] { padding-right: 4.2rem; box-sizing: border-box; }
 
 /* ---------- Masthead ---------- */
 .masthead { margin-bottom: 1.8rem; padding-bottom: 1.3rem; border-bottom: 4px double var(--text); }

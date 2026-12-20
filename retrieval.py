@@ -29,9 +29,12 @@ def retrieve_chunks(query: str, collection=None, top_k: int = None) -> list[Retr
     metadatas = results["metadatas"][0]
     distances = results["distances"][0]
 
+    # A chunk deleted by another process can linger in this process's in-memory
+    # vector index; Chroma then returns its id with no metadata or text. Skip it.
     return [
         RetrievedChunk(text=doc, filename=meta["filename"], page=meta["page"], distance=dist)
         for doc, meta, dist in zip(documents, metadatas, distances)
+        if doc is not None and meta is not None
     ]
 
 
